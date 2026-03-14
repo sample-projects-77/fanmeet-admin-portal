@@ -2,6 +2,9 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import UserManagement from './pages/UserManagement';
+import InactiveCreators from './pages/InactiveCreators';
+import BlockedUsers from './pages/BlockedUsers';
 import './App.css';
 
 function ProtectedRoute({ children }) {
@@ -21,6 +24,30 @@ function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/users"
+            element={
+              <ProtectedRoute>
+                <UserManagement />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/inactive-creators"
+            element={
+              <ProtectedRoute>
+                <InactiveCreators />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/blocked-users"
+            element={
+              <ProtectedRoute>
+                <BlockedUsers />
               </ProtectedRoute>
             }
           />

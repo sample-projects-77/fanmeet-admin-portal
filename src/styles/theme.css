@@ -1,64 +1,110 @@
-/* FanMeet Admin – same theme as main app */
+/* Fan Session Admin – Premium SaaS Dashboard Theme */
 
 :root {
+  /* ─── Core surfaces ─── */
   --primary-color: #0F1115;
   --dark-blue-shade-3: #1C1F26;
   --tertiary-color: #E2E5EA;
+
+  /* ─── Accents ─── */
   --secondary-color: #F4C046;
   --amber: #F4C046;
   --green-success: #2ECC71;
   --red: #FF5C5C;
   --blue-accent: #5B9FFF;
   --icon-blue: #4A90E2;
+
+  /* ─── Text ─── */
   --white: #FFFFFF;
   --black: #050608;
   --dark-grey-text: #AEB3BD;
   --light-grey: #8F949E;
+
+  /* ─── Borders / dividers ─── */
   --light-grey-shade-3: #2A2E36;
   --text-field-border: #2F343C;
   --outline-input-border: #3A4048;
+  --chat-divider: #2E333B;
+
+  /* ─── Inputs ─── */
   --input-background: #16191F;
+
+  /* ─── Effects ─── */
   --secondary-splash-12: rgba(244, 192, 70, 0.12);
   --focus-ring: rgba(244, 192, 70, 0.35);
+  --shadow-color: rgba(0, 0, 0, 0.07);
+
+  /* ─── Semantic aliases ─── */
   --bg-primary: var(--primary-color);
   --bg-secondary: var(--dark-blue-shade-3);
   --bg-input: var(--input-background);
+  --bg-elevated: #1A1D24;
   --text-primary: var(--white);
   --text-secondary: var(--dark-grey-text);
   --text-muted: var(--light-grey);
   --accent-yellow: var(--secondary-color);
+  --accent-green: var(--green-success);
   --border-light: var(--light-grey-shade-3);
   --border-input: var(--text-field-border);
   --border-outline: var(--outline-input-border);
-  --required: var(--red);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --card-bg: var(--dark-blue-shade-3);
+
+  /* ─── Layout ─── */
+  --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 16px;
+  --radius-xl: 20px;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --accent-green: var(--green-success);
-  --card-bg: var(--dark-blue-shade-3);
+
+  /* ─── Transitions ─── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.15s var(--ease-out);
+  --transition-medium: 0.25s var(--ease-out);
 }
 
+/* ─── Text fields ─── */
 .tns-text-field,
-input.tns-text-field {
+input.tns-text-field,
+select.tns-text-field {
   width: 100%;
-  padding: 16px;
-  border-radius: 16px;
-  border: 1px solid var(--outline-input-border);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-outline);
   background: var(--input-background);
   color: var(--tertiary-color);
-  font-size: 16px;
+  font-size: 14px;
   font-family: var(--font-sans);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   outline: none;
   box-sizing: border-box;
   caret-color: var(--secondary-color);
 }
-input.tns-text-field::placeholder { color: var(--dark-grey-text); }
-input.tns-text-field:focus {
-  border-color: var(--secondary-color);
-  box-shadow: 0 0 0 2px var(--focus-ring);
+
+input.tns-text-field::placeholder {
+  color: var(--light-grey);
+  font-weight: 400;
 }
 
+/* Override browser autofill background */
+input.tns-text-field:-webkit-autofill,
+input.tns-text-field:-webkit-autofill:hover,
+input.tns-text-field:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 30px var(--input-background) inset !important;
+  -webkit-text-fill-color: var(--tertiary-color) !important;
+  border-color: var(--border-outline);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+input.tns-text-field:focus,
+select.tns-text-field:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px var(--focus-ring), 0 0 20px rgba(244, 192, 70, 0.08);
+}
+
+/* ─── Buttons ─── */
 .btn-primary,
 .btn-secondary,
 .btn-tertiary {
@@ -66,54 +112,89 @@ input.tns-text-field:focus {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 16px 24px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+  transition: all var(--transition-fast);
   text-decoration: none;
   box-sizing: border-box;
-  border-width: 1px;
-  border-style: solid;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
 }
+
 .btn-primary:active:not(:disabled),
 .btn-secondary:active:not(:disabled),
-.btn-tertiary:active:not(:disabled) { transform: scale(0.98); }
+.btn-tertiary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
 .btn-primary:disabled,
 .btn-secondary:disabled,
-.btn-tertiary:disabled { cursor: not-allowed; }
+.btn-tertiary:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
 
 .btn-primary {
-  background: var(--secondary-color);
+  background: linear-gradient(135deg, #F4C046, #E5A820);
   color: var(--primary-color);
-  border-color: var(--secondary-color);
-  font-size: 16px;
+  padding: 12px 24px;
+  font-size: 14px;
   font-weight: 700;
+  box-shadow: 0 2px 12px rgba(244, 192, 70, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
+
 .btn-primary:hover:not(:disabled) {
-  background: #FFC933;
-  border-color: #FFC933;
+  background: linear-gradient(135deg, #FFC933, #F4C046);
+  box-shadow: 0 4px 20px rgba(244, 192, 70, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
   background: var(--input-background);
   color: var(--tertiary-color);
-  border-color: var(--outline-input-border);
-  font-size: 14px;
-  font-weight: 500;
+  border-color: var(--border-outline);
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
 }
+
 .btn-secondary:hover:not(:disabled) {
-  border-color: var(--light-grey-shade-3);
-  color: var(--text-primary);
+  border-color: var(--light-grey);
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .btn-tertiary {
-  background: var(--primary-color);
+  background: rgba(255, 92, 92, 0.08);
   color: var(--red);
-  border-color: var(--red);
-  font-size: 14px;
-  font-weight: 700;
+  border-color: rgba(255, 92, 92, 0.2);
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
 }
+
 .btn-tertiary:hover:not(:disabled) {
-  background: rgba(255, 92, 92, 0.1);
+  background: rgba(255, 92, 92, 0.15);
+  border-color: rgba(255, 92, 92, 0.4);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--light-grey-shade-3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--light-grey);
 }

@@ -1,6 +1,6 @@
-# FanMeet Admin Panel
+# Fan Session Admin Panel
 
-Separate React application for FanMeet administrators. Uses the same FanMeet backend API and theme (colors, buttons, gradients) as the main app.
+Separate React application for Fan Session administrators. Uses the same Fan Session backend API and theme (colors, buttons, gradients) as the main app.
 
 ## Features
 
@@ -23,7 +23,7 @@ Separate React application for FanMeet administrators. Uses the same FanMeet bac
    ```bash
    cp .env.example .env
    ```
-   Set `REACT_APP_API_URL` to your FanMeet backend base URL (e.g. `http://localhost:5000`).
+   Set `REACT_APP_API_URL` to your Fan Session backend base URL (e.g. `http://localhost:5000`).
 
 3. Start the dev server:
    ```bash
@@ -42,7 +42,7 @@ Example using MongoDB shell (hash the password with bcrypt first):
 ```js
 // In MongoDB shell or Compass - after hashing password with bcrypt (e.g. "admin123" -> hash)
 db.users.insertOne({
-  email: "admin@fanmeet.com",
+  email: "admin@fansession.com",
   password: "<bcrypt hash>",
   userName: "admin",
   role: "ADMIN",
@@ -56,7 +56,7 @@ Or use the backend’s existing auth signup flow if you add a separate admin sig
 
 ## API (backend)
 
-The admin app calls these endpoints (all under the same FanMeet backend):
+The admin app calls these endpoints (all under the same Fan Session backend):
 
 - `POST /api/admin/login` – body: `{ email, password }`
 - `GET /api/admin/stats?period=daily|weekly|monthly` – requires admin token

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { AlertCircleIcon } from '@hugeicons/core-free-icons';
 import { adminAPI } from '../services/api';
 import './Login.css';
 
@@ -35,19 +37,24 @@ function Login() {
       <div className="admin-login-card">
         <div className="admin-login-glow" />
         <div className="admin-login-logo-wrap">
-          <img src={`${process.env.PUBLIC_URL || ''}/logo.png`} alt="FanMeet" className="admin-login-logo" />
+          <img src={`${process.env.PUBLIC_URL || ''}/logo.png`} alt="Fan Session" className="admin-login-logo" />
         </div>
-        <h1 className="admin-login-title">FanMeet Admin</h1>
-        <p className="admin-login-subtitle">Sign in to the admin panel</p>
+        <h1 className="admin-login-title">Fan Session</h1>
+        <p className="admin-login-subtitle">Admin Dashboard</p>
         <form onSubmit={handleSubmit} className="admin-login-form">
-          {error && <div className="admin-login-error">{error}</div>}
+          {error && (
+            <div className="admin-login-error">
+              <HugeiconsIcon icon={AlertCircleIcon} size={16} />
+              {error}
+            </div>
+          )}
           <label className="admin-login-label">Email</label>
           <input
             type="email"
             className="tns-text-field"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@fanmeet.com"
+            placeholder="admin@fansession.com"
             required
             autoComplete="email"
           />
@@ -57,7 +64,7 @@ function Login() {
             className="tns-text-field"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
+            placeholder="Enter your password"
             required
             autoComplete="current-password"
           />
@@ -65,6 +72,9 @@ function Login() {
             {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
+        <div className="admin-login-footer">
+          <span className="admin-login-footer-text">Protected area</span>
+        </div>
       </div>
     </div>
   );

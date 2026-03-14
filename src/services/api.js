@@ -56,6 +56,16 @@ export const adminAPI = {
     const { data } = await api.put(`/admin/users/${userId}/unblock`);
     return data;
   },
+
+  getInactiveUsers: async (params = {}) => {
+    const { data } = await api.get('/admin/users/inactive', { params });
+    return data;
+  },
+
+  getBlockedUsers: async (params = {}) => {
+    const { data } = await api.get('/admin/users/blocked', { params });
+    return data;
+  },
 };
 
 export default api;

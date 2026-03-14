@@ -1,0 +1,13 @@
+/* UserManagement page uses shared styles from Dashboard.css and AdminLayout.css */
+/* Any page-specific overrides go here */
+
+/* Wider search input on dedicated fan/creator screens */
+.admin-search--full {
+  max-width: 480px;
+}
+
+@media (max-width: 600px) {
+  .admin-search--full {
+    max-width: none;
+  }
+}
